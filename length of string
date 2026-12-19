@@ -1,0 +1,47 @@
+#length
+s="hemamalini"
+print(len(s))
+
+#upper and lower
+print(s.upper())
+print(s.lower())
+
+#reverse
+s="hema"
+m=s[::-1]
+print(m)
+
+#count the vowels
+s="hema"
+count=0
+for i in s:
+    if i.lower() in "aeiou":
+        count+=1
+print(count)
+
+
+#count the consonants
+s="hema"
+count=0
+for i in s:
+    if i.isalpha()and i.lower() not in "aeiou":
+        count+=1
+print(count)
+
+
+#palindrome
+s="madam"
+if s==s[::-1]:
+    print("palindrome")
+else:
+    print("not")
+
+#replace
+s="hema"
+a=s.replace("a","*")
+print(a)
+
+#occurrence
+s = "banana"
+ch = "a"
+print(s.count(ch))

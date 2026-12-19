@@ -1,0 +1,147 @@
+
+#remove the vowels
+s="Mysore"
+v=""
+for i in s:
+    if i not in "aeiou":
+        v+=i    
+print("removed vowels:",v)
+
+
+#calculate ASCII
+a="hema"
+l=0
+for i in a:
+    l+=ord(i)
+print(l)
+print("calculate ASCII")
+if l%4==0 and l%5==0:
+    print("yes")
+else:
+    print("false")
+
+
+#reverse
+s="Bangalore"
+m=s[::-1]
+print("reverse:",m)
+
+
+#palindrome
+s="java"
+if s==s[::-1]:
+    print("palindrome")
+else:
+    print("not palindrome")
+
+
+#COUNT VOWELS AND CONSONANTS
+s="Technology"
+count=0
+for i in s:
+    if i.lower() in "aeiou":
+        count+=1
+print("vowels:",count)
+for i in s:
+    if i.isalpha() and i.lower() not in "aeiou":
+        count+=1
+print("consonant:",count)
+
+
+#first non repeating
+s="developer"
+for i in range(len(s)):
+    count=0
+    for j in range(len(s)):
+        if s[i]==s[j]:
+            count+=1
+    if count==1:
+        print(s[i])
+        break
+
+
+#replace
+s="Karnataka"
+word=s.replace("a","@")
+print(word)
+#without inbuilt
+s=("Kerala")
+old=("a")
+new=("v")
+res=""
+for i in s:
+    if i==old:
+        res+=new
+    else:
+        res+=i
+print(res)
+
+#into uppercase and reverse
+s = "learning"
+res = ""
+for i in s:
+    res += chr(ord(i)-32)
+rev = ""
+for i in range(len(res)-1, -1, -1):
+    rev += res[i]
+print(rev)
+    
+
+
+#anagrams
+s="listen"
+t="silent"
+if sorted(s.lower())==sorted(s.lower()):
+    print("anagram")
+else:
+    print("not a anagram")
+
+
+#extarct all digits and return their sum
+s = "abc123xyz456"
+total = 0
+for i in s:
+    if i >= '0' and i <= '9':
+        total += int(i)
+print(total)
+
+
+#most frequent string
+s = "management"
+maxcount = 0
+res = ""
+for i in s:
+    count = 0
+    for j in s:
+        if i == j:
+            count += 1
+    if count > maxcount or (count == maxcount and i < res):
+        maxcount = count
+        res = i
+print(res)
+print(maxcount)
+
+#remove all duplicate
+s = "Mississippi"
+res = ""
+for i in s:
+    if i not in res:
+        res += i
+print(res)
+
+
+#unique char
+s = "Programming"
+f = True
+for i in range(len(s)):
+    for j in range(i+1, len(s)):
+        if s[i] == s[j]:
+            f = False
+            break
+    if f == False:
+        break
+if f:
+    print("Unique")
+else:
+    print("Not Unique")
+

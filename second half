@@ -1,0 +1,141 @@
+# Extract numbers and find their sum from hello123world456
+s = "hello123world456"
+num = ""
+total = 0
+for i in s:
+    if i.isdigit():
+        num += i
+    else:
+        if num != "":
+            total += int(num)
+            num = ""
+if num != "":
+    total += int(num)
+print(total)
+
+# Reverse the words in Hello World from Java
+s = "Hello World from Java"
+words = s.split()
+res = ""
+for i in range(len(words)-1, -1, -1):
+    res += words[i] + " "
+print(res.strip())
+
+
+
+#longest sustring without repeating characters
+s = "abcabcbb"
+maxlen = 0
+for i in range(len(s)):
+    res = ""
+    for j in range(i, len(s)):
+        if s[j] in res:
+            break
+        res += s[j]
+    if len(res) > maxlen:
+        maxlen = len(res)
+print(maxlen)
+
+
+
+#check it is alpha numeric
+s = "abcd1234"
+letter = False
+digit = False
+flag = True
+for i in s:
+    if i >= 'a' and i <= 'z' or i >= 'A' and i <= 'Z':
+        letter = True
+    elif i >= '0' and i <= '9':
+        digit = True
+    else:
+        flag = False
+if flag and letter and digit:
+    print("Alphanumeric")
+else:
+    print("Not Alphanumeric")
+
+
+#replace space with underscore
+s = "open ai chat"
+res = ""
+for i in s:
+    if i == " ":
+        res += "_"
+    else:
+        res += i
+print(res)
+
+
+#count occurrence of each character
+s = "statistics"
+for i in range(len(s)):
+    if s[i] not in s[:i]:
+        count = 0
+        for j in s:
+            if s[i] == j:
+                count += 1
+        print(s[i], count)
+
+
+#toggle of case
+s = "AbCdeF"
+res = ""
+for i in s:
+    if i >= 'a' and i <= 'z':
+        res += chr(ord(i)-32)
+    elif i >= 'A' and i <= 'Z':
+        res += chr(ord(i)+32)
+    else:
+        res += i
+print(res)
+
+
+#lexocologically of length 3
+s = "welcometojava"
+small = s[:3]
+large = s[:3]
+for i in range(1, len(s)-2):
+    sub = s[i:i+3]
+    if sub < small:
+        small = sub
+    if sub > large:
+        large = sub
+print("Smallest:", small)
+print("Largest:", large)
+
+
+#check starts with vowel and end with consonant
+s = "Abcdef"
+if s[0] in "aeiouAEIOU" and s[-1] not in "aeiouAEIOU":
+    print("True")
+else:
+    print("False")
+
+#separate letters and numbers
+s = "level12345"
+letters = ""
+numbers = ""
+for i in s:
+    if i >= '0' and i <= '9':
+        numbers += i
+    else:
+        letters += i
+print("Letters:", letters)
+print("Numbers:", numbers)
+
+
+#find all substrings
+s = "abc"
+for i in range(len(s)):
+    for j in range(i+1, len(s)+1):
+        print(s[i:j])
+
+
+#Shift all characters by 2 ASCII positions
+s = "HelloWorld"
+res = ""
+for i in s:
+    res += chr(ord(i)+2)
+print(res)
+
