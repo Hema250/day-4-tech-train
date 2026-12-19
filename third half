@@ -1,0 +1,86 @@
+#Reverse odd-index strings and add to previous even-index strings
+input_list = ["12345", "67890", "45678", "13579"]
+output_list = []
+for i in range(0, len(input_list), 2):
+    a = input_list[i]
+    b = input_list[i+1][::-1]
+    res = str(int(a) + int(b))
+    output_list.append(res[:5])
+print(output_list)
+
+#Multiply even-index strings by 2 and reverse odd-index strings
+input_list = ["123", "456", "789", "321"]
+output_list = []
+for i in range(0, len(input_list), 2):
+    a = str(int(input_list[i]) * 2)
+    b = input_list[i+1][::-1]
+    res = a + b
+    output_list.append(res[-6:])
+print(output_list)
+
+
+
+#Create a string chain based on the previous string
+arr = ["hello", "world", "code", "java"]
+result = [arr[0]]
+for i in range(1, len(arr)):
+    prev = result[-1]
+    curr = arr[i]
+    if prev[-1] in "aeiouAEIOU":
+        curr += str(len(prev))
+    elif prev[-1].isalpha():
+        curr = str(len(prev)) + curr
+    elif prev[-1].isdigit():
+        curr = curr[::-1]
+    result.append(curr)
+print(result)
+
+
+#Daily temperatures – Find days until warmer temperature
+temperatures = [73, 74, 75, 71, 69, 72, 76, 73]
+result = []
+for i in range(len(temperatures)):
+    count = 0
+    for j in range(i+1, len(temperatures)):
+        if temperatures[j] > temperatures[i]:
+            count = j-i
+            break
+    result.append(count)
+print(result)
+
+#Append or prepend string length based on index
+input_list = ["123", "4567", "890", "12345"]
+output_list = []
+for i in range(len(input_list)):
+    if i % 2 == 0:
+        res = input_list[i] + str(len(input_list[i]))
+    else:
+        res = str(len(input_list[i])) + input_list[i]
+    output_list.append(res[:5])
+print(output_list)
+
+
+#Replace characters at given indices
+s = "hello"
+indices = [1, 3]
+replacement = "*"
+res = ""
+for i in range(len(s)):
+    if i in indices:
+        res += replacement
+    else:
+        res += s[i]
+print(res)
+
+
+
+#Interleave two lists
+arr1 = ["a", "b", "c"]
+arr2 = ["1", "2", "3", "4"]
+result = []
+for i in range(max(len(arr1), len(arr2))):
+    if i < len(arr1):
+        result.append(arr1[i])
+    if i < len(arr2):
+        result.append(arr2[i])
+print(result)
